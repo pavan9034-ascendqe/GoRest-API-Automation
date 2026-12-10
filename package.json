@@ -1,0 +1,31 @@
+{
+  "name": "gorest-api-automation",
+  "version": "1.0.0",
+  "description": "API automation framework for the live GoRest v3 API (https://gorest.co.in/public/v3) - Playwright + TypeScript",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:security": "playwright test --grep @security",
+    "test:concurrency": "playwright test --grep @concurrency",
+    "test:negative": "playwright test --grep @negative",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "data:status": "node scripts/my-data.mjs",
+    "data:reset": "node scripts/my-data.mjs --reset"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
