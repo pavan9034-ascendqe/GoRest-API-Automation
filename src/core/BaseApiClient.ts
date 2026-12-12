@@ -17,6 +17,8 @@ export interface RequestOptions {
   body?: Body;
   /** Extra headers: If-Match, If-None-Match, Idempotency-Key, Prefer, Accept-Encoding... */
   headers?: Record<string, string>;
+  /** Per-request timeout override in milliseconds; defaults to the configured request timeout. */
+  timeout?: number;
 }
 
 const GATEWAY_ERRORS = new Set([502, 504]);
@@ -58,7 +60,7 @@ export abstract class BaseApiClient {
     // 502/504 come from the CDN: the API never saw the request, so it is safe to send it again.
     let attempt = 0;
     let started = Date.now();
-    const fire = () => this.request.fetch(url, { method, headers, params, data, timeout: env.requestTimeoutMs, maxRedirects: 0 });
+    const fire = () => this.request.fetch(url, { method, headers, params, data, timeout: opts.timeout ?? env.requestTimeoutMs, maxRedirects: 0 });
     let res = await fire();
     while (GATEWAY_ERRORS.has(res.status()) && attempt < env.maxGatewayRetries) {
       attempt++;

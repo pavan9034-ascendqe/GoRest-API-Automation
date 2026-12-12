@@ -11,9 +11,10 @@ import type {
 
 /** Endpoints that are not plain collections. */
 class ToolsApi extends BaseApiClient {
-  status(code: number) { return this.send<unknown>('GET', `/http/status/${code}`); }
-  delay(ms: number) { return this.send<{ delay_ms: number }>('GET', `/http/delay/${ms}`); }
+  status(code: number | string) { return this.send<{ status?: number; description?: string; title?: string; instance?: string; request_id?: string }>('GET', `/http/status/${code}`); }
+  delay(ms: number, opts: { timeout?: number } = {}) { return this.send<{ delay_ms: number }>('GET', `/http/delay/${ms}`, opts); }
   uuid() { return this.send<{ uuid: string }>('GET', '/http/uuid'); }
+  ip() { return this.send<{ ip: string }>('GET', '/http/ip'); }
 }
 class MyDataApi extends BaseApiClient {
   get(): Promise<ApiResponse<MyData>> { return this.send('GET', '/my-data'); }
