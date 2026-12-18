@@ -54,7 +54,7 @@ export class ResourceApi<T, TCreate = Partial<T>, TPatch = Partial<T>> extends B
   }
 
   /** POST with a raw body and Content-Type (form data, malformed JSON...). */
-  createRaw(raw: string, contentType: string, opts: WriteOptions = {}): Promise<ApiResponse<T>> {
+  createRaw(raw: string | Buffer, contentType: string, opts: WriteOptions = {}): Promise<ApiResponse<T>> {
     return this.send('POST', this.path, { body: { raw, contentType }, headers: this.writeHeaders(opts) });
   }
 

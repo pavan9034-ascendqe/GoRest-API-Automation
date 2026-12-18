@@ -9,7 +9,7 @@ export type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS' | 
 export type Query = Record<string, string | number | boolean>;
 
 /** A request body: a JSON value, or raw text sent with an explicit Content-Type (form, malformed JSON...). */
-export type Body = { json: unknown } | { raw: string; contentType: string };
+export type Body = { json: unknown } | { raw: string | Buffer; contentType: string };
 
 export interface RequestOptions {
   auth?: AuthStrategy;
@@ -52,7 +52,7 @@ export abstract class BaseApiClient {
       headers['Content-Type'] = opts.body.contentType;
       // A Buffer is sent byte for byte. A string with a JSON Content-Type that does not parse would be
       // JSON.stringify'd by Playwright (malformed JSON would arrive as a valid JSON string).
-      data = Buffer.from(opts.body.raw, 'utf8');
+      data = Buffer.isBuffer(opts.body.raw) ? opts.body.raw : Buffer.from(opts.body.raw, 'utf8');
     }
     const url = BaseApiClient.url(path);
     const params = opts.query ? Object.fromEntries(Object.entries(opts.query).map(([k, v]) => [k, String(v)])) : undefined;
