@@ -6,7 +6,7 @@ import { BaseApiClient } from '../core/BaseApiClient';
 import type { ApiResponse } from '../core/ApiResponse';
 import { ResourceApi } from './ResourceApi';
 import type {
-  AccessToken, AccessTokenCreated, Cart, CartItem, Category, Comment, Currency, List, MyData, Order, OrderItem, Post, Product, Task, User,
+  AccessToken, AccessTokenCreated, Cart, CartItem, Category, Comment, Country, Currency, List, MyData, Order, OrderItem, Post, Product, Task, User,
 } from './models';
 
 /** Endpoints that are not plain collections. */
@@ -44,6 +44,7 @@ export class GoRestApi {
   readonly orders: ResourceApi<Order>;
   readonly orderItems: ResourceApi<OrderItem>;
   readonly categories: ResourceApi<Category>;
+  readonly countries: ResourceApi<Country>;
   readonly currencies: ResourceApi<Currency>;
   readonly accessTokens: AccessTokensApi;
   readonly myData: MyDataApi;
@@ -67,6 +68,7 @@ export class GoRestApi {
     this.orders = ResourceApi.of('/orders', ...args);
     this.orderItems = ResourceApi.of('/order-items', ...args);
     this.categories = ResourceApi.of('/categories', ...args);
+    this.countries = ResourceApi.of('/countries', ...args);
     this.currencies = ResourceApi.of('/currencies', ...args);
     this.raw = ResourceApi.of('', ...args);
     this.accessTokens = new AccessTokensApi(...args);

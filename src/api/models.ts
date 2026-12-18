@@ -13,6 +13,16 @@ export interface Comment extends Row { post_id: Uuid; user_id: Uuid | null; body
 export interface Task extends Row { user_id: Uuid | null; title: string; description: string; due_on: string | null; priority: 'low' | 'medium' | 'high' | 'urgent'; status: 'todo' | 'in_progress' | 'done' }
 export interface Category { id: Uuid; name: string; slug: string; description: string }
 export interface Currency { code: string; minor_unit: number; name: string; symbol: string }
+export interface Country {
+  alpha3: string;
+  calling_code: string | null;
+  code: string;
+  currency_code: string | null;
+  name: string;
+  numeric_code: string;
+  region: string | null;
+  currency?: Currency;
+}
 export interface Product extends Row { category_id: Uuid; sku: string; name: string; description: string; price_minor: number; currency: string; stock: number | null; category?: Category }
 export type CartStatus = 'active' | 'abandoned' | 'ordered';
 export interface Cart extends Row { user_id: Uuid; currency: string; status: CartStatus; items?: CartItem[]; user?: User | null }
