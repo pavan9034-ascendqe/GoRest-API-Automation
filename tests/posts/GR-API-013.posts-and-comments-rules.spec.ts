@@ -118,10 +118,11 @@ test.describe('GR-API-013 Posts and comments rules', () => {
       verify(await anon.posts.get(post.id)).isProblem(HTTP.NOT_FOUND, CODE.NOT_FOUND);
       verify(await api.users.remove(commenter.id)).hasStatus(HTTP.NO_CONTENT);
 
-      const commentsAfterUserDelete = await api.posts.get(post.id, { query: { include: 'comments' } });
+      // `user` is only present with include=user (spec: Comment), so read the comments with it.
+      const commentsAfterUserDelete = await api.comments.list({ 'filter[post_id]': post.id, include: 'user' });
       verify(commentsAfterUserDelete).hasStatus(HTTP.OK);
-      expect(commentsAfterUserDelete.body.comments).toHaveLength(2);
-      for (const comment of commentsAfterUserDelete.body.comments ?? []) {
+      expect(commentsAfterUserDelete.body.data).toHaveLength(2);
+      for (const comment of commentsAfterUserDelete.body.data) {
         expect(comment.user_id).toBeNull();
         expect(comment.user).toBeNull();
       }
