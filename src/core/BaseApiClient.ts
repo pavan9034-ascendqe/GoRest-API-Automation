@@ -46,7 +46,8 @@ export abstract class BaseApiClient {
     const headers: Record<string, string> = { Accept: MEDIA.JSON, ...(opts.auth ?? this.auth).headers(), ...opts.headers };
     let data: string | Buffer | undefined;
     if (opts.body && 'json' in opts.body) {
-      headers['Content-Type'] = MEDIA.JSON;
+      // A caller's own Content-Type wins (e.g. application/merge-patch+json on PATCH); else plain JSON.
+      if (!Object.keys(headers).some((k) => k.toLowerCase() === 'content-type')) headers['Content-Type'] = MEDIA.JSON;
       data = JSON.stringify(opts.body.json);
     } else if (opts.body) {
       headers['Content-Type'] = opts.body.contentType;

@@ -10,7 +10,7 @@ export interface Row {
 export interface User extends Row { name: string; email: string; status: 'active' | 'inactive' }
 export interface Post extends Row { user_id: Uuid | null; title: string; body: string; status: 'draft' | 'published'; published_at: string | null; comments?: Comment[]; user?: User | null }
 export interface Comment extends Row { post_id: Uuid; user_id: Uuid | null; body: string; post?: Post | null; user?: User | null }
-export interface Task extends Row { user_id: Uuid | null; title: string; description: string; due_on: string | null; priority: 'low' | 'medium' | 'high' | 'urgent'; status: 'todo' | 'in_progress' | 'done' }
+export interface Task extends Row { user_id: Uuid | null; title: string; description: string; due_on: string | null; priority: 'low' | 'medium' | 'high' | 'urgent'; status: 'todo' | 'in_progress' | 'done'; user?: User | null }
 export interface Category { id: Uuid; name: string; slug: string; description: string }
 export interface Currency { code: string; minor_unit: number; name: string; symbol: string }
 export interface Country {

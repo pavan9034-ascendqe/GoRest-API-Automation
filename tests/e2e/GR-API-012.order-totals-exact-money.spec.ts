@@ -79,7 +79,7 @@ test.describe('GR-API-012 Order totals are exact integer money', () => {
     });
 
     await test.step('9. Add an INR product to the USD cart: 422 currency_mismatch on /product_id', async () => {
-      rupeeProduct = await shop.createProduct({ categoryId: books.id, name: `Rupee Product ${tag}`, sku: `${tag}-inr`, priceMinor: 50, currency: 'INR' });
+      rupeeProduct = await shop.createProduct({ name: `Rupee Product ${tag}`, sku: `${tag}-inr`, priceMinor: 50, currency: 'INR' });
       verify(await api.cartItems.create({ cart_id: firstCart.id, product_id: rupeeProduct.id, quantity: 1 }))
         .isValidationError([fieldError('/product_id', FIELD_CODE.CURRENCY_MISMATCH, DETAIL.CURRENCY_MISMATCH)], DETAIL.CURRENCY_MISMATCH);
     });
